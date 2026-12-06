@@ -25,7 +25,7 @@ A browser extension can't talk to Sublime directly, so this project has two part
 ```
 .
 ├── README.md
-├── newtab_bridge.py      # Sublime Text plugin
+├── newtab_bridge.py      <-- Sublime Text plugin
 └── extension/
     ├── manifest.json
     ├── newtab.html
