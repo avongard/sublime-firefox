@@ -1,0 +1,10 @@
+{
+  "manifest_version": 2,
+  "name": "sublime-newtab",
+  "version": "1.0",
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "permissions": ["http://127.0.0.1/*"],
+  "browser_specific_settings": {
+    "gecko": { "id": "sublime-newtab@example.com" }
+  }
+}
