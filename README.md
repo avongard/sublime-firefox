@@ -100,6 +100,15 @@ Invoke-RestMethod -Uri "http://127.0.0.1:8765/scratch" `
  
 A new tab with that text should appear in Sublime.
 
+## Making it permanent
+ 
+Regular Firefox only keeps signed extensions installed across restarts.
+ 
+1. Create a free account at [addons.mozilla.org](https://addons.mozilla.org/) and open the Developer Hub.
+2. Zip the **contents** of the `extension/` folder (`manifest.json` must be at the root of the zip).
+3. Submit it as **"On your own"** (self-distribution) so it isn't publicly listed.
+4. Download the signed `.xpi` and drag it into Firefox to install.
+
 ## Notes
  
 - The server listens on `127.0.0.1` only. Don't change it to `0.0.0.0`.
