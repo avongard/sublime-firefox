@@ -19,7 +19,21 @@ A browser extension can't talk to Sublime directly, so this project has two part
 - Windows (the instructions below use Windows paths and PowerShell)
 - Firefox
 - **Sublime Text 4** (the file system uses `sublime.open_dialog` / `sublime.save_dialog`, which don't exist in Sublime Text 3)
+- 
+## Repository layout
  
+```
+.
+├── README.md
+├── newtab_bridge.py      # Sublime Text plugin
+└── extension/
+    ├── manifest.json
+    ├── newtab.html
+    ├── newtab.js
+    ├── theme.js
+    └── config.js
+```
+
 ## Setup
  
 ### 1. Pick a random string
