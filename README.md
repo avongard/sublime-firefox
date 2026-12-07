@@ -7,6 +7,8 @@ A Firefox extension that replaces new tab with sublime integration.
 - Append it to an existing file (picked with the Windows file system)
 - Save it as a new file (also with the Windows file system)
 
+<img width="884" height="568" alt="{96D33770-5C70-442F-8C1E-A24D5B0C491D}" src="https://github.com/user-attachments/assets/91c7177f-e9f9-454e-9f6a-eaefebdb7aa7" />
+
 ## How it works
 
 A browser extension can't talk to Sublime directly, so this project has two parts:
