@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>New Tab</title>
+  <script src="theme.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff; --fg: #1b1b1f; --muted: #6b6b76;
+      --field: #f3f3f6; --border: #cfcfd8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #17171c; --fg: #e8e8ee; --muted: #9a9aa8;
+        --field: #22222a; --border: #3a3a46;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #17171c; --fg: #e8e8ee; --muted: #9a9aa8;
+      --field: #22222a; --border: #3a3a46;
+    }
+
+    body { background: var(--bg); color: var(--fg); font-family: sans-serif;
+           max-width: 640px; margin: 8vh auto; padding: 0 16px; }
+    input, textarea { width: 100%; padding: 8px; margin: 6px 0; box-sizing: border-box;
+           background: var(--field); color: var(--fg); border: 1px solid var(--border);
+           border-radius: 6px; }
+    textarea { min-height: 56px; max-height: 50vh; resize: none; font-family: monospace; }
+    button { padding: 7px 12px; margin: 4px 4px 4px 0; border-radius: 6px; cursor: pointer;
+           background: var(--field); color: var(--fg); border: 1px solid var(--border); }
+    #append, #saveas, #read { color: #ffffff; border-color: transparent; }
+    #append { background: #2f6fed; }
+    #saveas { background: #15874f; }
+    #read { background: #7c5cf0; }
+    .row { display: flex; gap: 6px; align-items: center; }
+    .row input { flex: 1; }
+    #text { display: block; }
+    #file-row { gap: 12px; margin: 24px 0; }
+    #actions { display: flex; flex-wrap: wrap; gap: 16px; }
+    #file-row > *, #actions > * { margin: 0; }
+    #status { color: var(--muted); font-size: 0.9em; min-height: 1.2em; }
+    #preview-path { flex: 1; color: var(--muted); font-size: 0.9em; overflow-wrap: anywhere; }
+    #preview-text { max-height: 50vh; overflow: auto; margin: 6px 0; padding: 8px;
+           white-space: pre-wrap; overflow-wrap: anywhere; font-family: monospace;
+           background: var(--field); border: 1px solid var(--border); border-radius: 6px; }
+    #preview-note { color: var(--muted); font-size: 0.9em; }
+    #preview-text:empty, #preview-note:empty { display: none; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    header h2 { margin: 0; }
+    #credit { margin: 2px 0 0; color: var(--muted); font-size: 0.75em; }
+  </style>
+</head>
+<body>
+    <header>
+    <div>
+      <h2>sublime-firefox</h2>
+      <p id="credit">by avon</p>
+    </div>
+    <button id="theme" title="Switch theme"></button>
+  </header>
+
+  <textarea id="text" placeholder="Type here" autofocus></textarea>
+
+  <div id="file-row" class="row">
+    <input id="target" placeholder="Choose your file" autocomplete="off">
+    <button id="browse-target">Browse</button>
+  </div>
+  <div id="actions">
+    <button id="append">Append to file</button>
+    <button id="saveas">Save as new file</button>
+    <button id="read">Read file</button>
+  </div>
+  <p id="status"></p>
+
+  <section id="preview" hidden>
+    <div class="row">
+      <span id="preview-path"></span>
+      <button id="preview-refresh">Refresh</button>
+    </div>
+    <pre id="preview-text" tabindex="0" aria-label="File preview"></pre>
+    <p id="preview-note"></p>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="newtab.js"></script>
+</body>
+</html>
