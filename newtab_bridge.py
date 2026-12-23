@@ -2,7 +2,7 @@ import sublime, threading, json, os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PORT = 8765
-TOKEN = "instert-token"
+TOKEN = "insert-token"
 server = None
 
 def ask_path(kind, timeout=120):
@@ -42,6 +42,22 @@ def write_file(path, text, mode):
     sublime.set_timeout(lambda: sublime.active_window().open_file(path), 0)
 
 
+def read_file(path):
+    """Return the full text of a file as saved on disk."""
+    with open(os.path.expanduser(path), "rb") as f:
+        raw = f.read()
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        text = raw.decode("utf-16", errors="replace")
+    elif b"\0" in raw:
+        raise ValueError("this looks like a binary file")
+    else:
+        try:
+            text = raw.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            text = raw.decode("cp1252", errors="replace")
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
 class Handler(BaseHTTPRequestHandler):
     def _send(self, code, body=None):
         self.send_response(code)
@@ -65,14 +81,11 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == "/open":
                 sublime.set_timeout(
                     lambda: sublime.active_window().open_file(data["path"]), 0)
-            elif self.path == "/scratch":
-                def make():
-                    v = sublime.active_window().new_file()
-                    v.run_command("append", {"characters": data["text"]})
-                sublime.set_timeout(make, 0)
             elif self.path == "/pick":
                 path = ask_path("open" if data.get("kind") == "open" else "save")
                 return self._send(200, {"path": path})
+            elif self.path == "/read":
+                return self._send(200, {"text": read_file(data["path"])})
             elif self.path == "/write":
                 write_file(data["path"], data["text"], data.get("mode", "append"))
             else:
