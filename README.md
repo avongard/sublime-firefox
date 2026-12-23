@@ -1,13 +1,14 @@
 # sublime-firefox
 A Firefox extension that replaces new tab with sublime integration.
 
+<img width="665" height="259" alt="image" src="https://github.com/user-attachments/assets/82d15d28-c126-4b57-8cd9-8df71dc43374" />
+
 ## Features
 
 - Send it to a new Sublime tab
 - Append it to an existing file (picked with the Windows file system)
+- Read an existing file (picked with the Windows file system)
 - Save it as a new file (also with the Windows file system)
-
-<img width="884" height="568" alt="{96D33770-5C70-442F-8C1E-A24D5B0C491D}" src="https://github.com/user-attachments/assets/91c7177f-e9f9-454e-9f6a-eaefebdb7aa7" />
 
 ## How it works
 
